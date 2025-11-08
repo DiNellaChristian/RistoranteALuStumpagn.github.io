@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" href="icona.png" type="image/png">
+<title>Login / Registrazione</title>
+<style>
+  :root{--bg:#f3f7fb;--card:#fff;--accent:#d35400;--muted:#6b7280;}
+  body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+  .container{width:100%;max-width:780px;background:linear-gradient(180deg,rgba(255,255,255,0.9),var(--card));border-radius:12px;box-shadow:0 12px 40px rgba(12,20,36,0.08);padding:22px;display:grid;grid-template-columns:1fr;gap:18px;}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  h1{font-size:20px;margin:0}
+  .tabs{display:flex;gap:8px}
+  .tab{padding:8px 12px;border-radius:8px;border:none;background:#eef3fb;cursor:pointer}
+  .tab.active{background:var(--accent);color:white}
+  .card{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(12,20,36,0.04)}
+  label{display:block;font-size:13px;color:var(--muted);margin-top:10px;margin-bottom:6px}
+  input[type="text"],input[type="password"]{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef7;box-sizing:border-box}
+  .row{display:flex;gap:8px;align-items:center}
+  button{padding:10px 12px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+  button.ghost{background:#eef3fb;color:#0d2440}
+  .muted{font-size:13px;color:var(--muted);margin-top:8px}
+  .hidden{display:none}
+  .err{color:#c0392b}
+  .ok{color:green}
+  .flex-between{display:flex;justify-content:space-between;align-items:center}
+  .small{font-size:13px;color:#333}
+  .usersDump{background:#0b1220;color:#cfe8ff;padding:10px;border-radius:8px;margin-top:10px;overflow:auto;max-height:160px}
+  @media (max-width:720px){ .container{padding:16px} }
+</style>
+</head>
+<body>
+
+<div class="container" role="main">
+  <header>
+    <h1>Ristorante A lu' Stumpagn — Accesso</h1>
+    <div class="tabs" role="tablist">
+      <button id="tabLogin" class="tab active" role="tab">Accedi</button>
+      <button id="tabRegister" class="tab" role="tab">Crea account</button>
+    </div>
+  </header>
+
+  <!-- AREA: Login -->
+  <section id="loginCard" class="card" aria-labelledby="tabLogin">
+    <form id="loginForm" autocomplete="on">
+      <label for="logUser">Nome utente</label>
+      <input id="logUser" name="username" type="text" required autocomplete="username">
+
+      <label for="logPass">Password</label>
+      <div class="row">
+        <input id="logPass" name="password" type="password" required autocomplete="current-password">
+        <button type="button" id="toggleLogPass" class="ghost">Mostra</button>
+      </div>
+
+      <div style="margin-top:12px" class="row">
+        <button type="submit">Accedi</button>
+        <button type="button" id="toRegister" class="ghost">Vai a registrazione</button>
+      </div>
+      <p id="logMsg" class="muted"></p>
+    </form>
+
+    <div id="areaRiservata" class="hidden" aria-live="polite">
+      <div class="flex-between">
+        <div>
+          <h3 style="margin:0">Benvenuto, <span id="who"></span> 👋</h3>
+          <p class="small">Sei autenticato (sessione locale lato client).</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button id="logoutBtn" class="ghost">Logout</button>
+          <button id="delAccount" class="ghost">Elimina account</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREA: Register -->
+  <section id="registerCard" class="card hidden" aria-labelledby="tabRegister">
+    <form id="registerForm" autocomplete="off">
+      <label for="regUser">Nome utente</label>
+      <input id="regUser" type="text" autocomplete="username">
+
+      <label for="regPass">Password</label>
+      <div class="row">
+        <input id="regPass" type="password" autocomplete="new-password">
+        <button type="button" id="toggleRegPass" class="ghost">Mostra</button>
+      </div>
+
+      <label for="regPass2">Ripeti password</label>
+      <input id="regPass2" type="password" autocomplete="new-password">
+
+      <div class="row" style="margin-top:12px">
+        <button type="submit">Crea account</button>
+        <button id="toLogin" type="button" class="ghost">Vai a login</button>
+      </div>
+      <p id="regMsg" class="muted"></p>
+
+      <div style="margin-top:10px" class="muted">
+        <label><input id="showSavedUsers" type="checkbox"> Mostra utenti salvati (debug)</label>
+        <div id="usersPanel" class="usersDump hidden" aria-hidden="true"></div>
+      </div>
+    </form>
+  </section>
+
+  <footer class="bg-dark text-light text-center py-3 mt-auto">
+    <p>&copy; 2025 Ristorante A lu' Stumpagn | All Rights Reserved</p>
+  </footer>
+</div>
+
+<script>
+/* Unica pagina: registrazione + login + area riservata
+   - Salva utenti in localStorage sotto chiave demo_users_v2
+   - Password hashed via SHA-256 (crypto.subtle). Demo only.
+*/
+
+// ---------- helper: SHA-256 hex ----------
+async function hashHex(str){
+  const enc = new TextEncoder();
+  const data = enc.encode(str);
+  const hash = await crypto.subtle.digest('SHA-256', data);
+  const bytes = new Uint8Array(hash);
+  let hex = '';
+  for (const b of bytes) hex += b.toString(16).padStart(2,'0');
+  return hex;
+}
+
+// ---------- storage ----------
+const KEY = 'demo_users_v2';
+function loadUsers(){ try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ return {}; } }
+function saveUsers(obj){ localStorage.setItem(KEY, JSON.stringify(obj)); }
+
+// ---------- elements ----------
+const tabLogin = document.getElementById('tabLogin');
+const tabRegister = document.getElementById('tabRegister');
+const loginCard = document.getElementById('loginCard');
+const registerCard = document.getElementById('registerCard');
+
+const loginForm = document.getElementById('loginForm');
+const logUser = document.getElementById('logUser');
+const logPass = document.getElementById('logPass');
+const logMsg = document.getElementById('logMsg');
+
+const registerForm = document.getElementById('registerForm');
+const regUser = document.getElementById('regUser');
+const regPass = document.getElementById('regPass');
+const regPass2 = document.getElementById('regPass2');
+const regMsg = document.getElementById('regMsg');
+
+const areaRiservata = document.getElementById('areaRiservata');
+const who = document.getElementById('who');
+const logoutBtn = document.getElementById('logoutBtn');
+const delAccount = document.getElementById('delAccount');
+
+const toRegister = document.getElementById('toRegister');
+const toLogin = document.getElementById('toLogin');
+
+const toggleLogPass = document.getElementById('toggleLogPass');
+const toggleRegPass = document.getElementById('toggleRegPass');
+
+const showSavedUsers = document.getElementById('showSavedUsers');
+const usersPanel = document.getElementById('usersPanel');
+
+// ---------- tab switching ----------
+function showTab(tab){
+  if(tab === 'login'){
+    tabLogin.classList.add('active'); tabRegister.classList.remove('active');
+    loginCard.classList.remove('hidden'); registerCard.classList.add('hidden');
+    logMsg.textContent=''; regMsg.textContent='';
+  } else {
+    tabRegister.classList.add('active'); tabLogin.classList.remove('active');
+    registerCard.classList.remove('hidden'); loginCard.classList.add('hidden');
+    regMsg.textContent=''; logMsg.textContent='';
+  }
+}
+tabLogin.addEventListener('click', ()=>showTab('login'));
+tabRegister.addEventListener('click', ()=>showTab('register'));
+toRegister.addEventListener('click', ()=>showTab('register'));
+toLogin.addEventListener('click', ()=>showTab('login'));
+
+// ---------- show/hide password ----------
+toggleLogPass.addEventListener('click', () => {
+  logPass.type = logPass.type === 'password' ? 'text' : 'password';
+  toggleLogPass.textContent = logPass.type === 'password' ? 'Mostra' : 'Nascondi';
+});
+toggleRegPass.addEventListener('click', () => {
+  regPass.type = regPass.type === 'password' ? 'text' : 'password';
+  toggleRegPass.textContent = regPass.type === 'password' ? 'Mostra' : 'Nascondi';
+});
+
+// ---------- registration ----------
+registerForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  regMsg.textContent = '';
+  const user = regUser.value.trim();
+  const p1 = regPass.value;
+  const p2 = regPass2.value;
+
+  if(!user){ regMsg.textContent = 'Inserisci un nome utente.'; regMsg.className='err'; return; }
+  if(p1.length < 4){ regMsg.textContent = 'Password troppo corta (min 4 caratteri).'; regMsg.className='err'; return; }
+  if(p1 !== p2){ regMsg.textContent = 'Le password non coincidono.'; regMsg.className='err'; return; }
+
+  const users = loadUsers();
+  if(users[user]){ regMsg.textContent = 'Nome utente già esistente.'; regMsg.className='err'; return; }
+
+  const h = await hashHex(p1);
+  users[user] = { hash: h, created: new Date().toISOString() };
+  saveUsers(users);
+  regMsg.textContent = 'Account creato! Ora puoi accedere.';
+  regMsg.className = 'ok';
+  registerForm.reset();
+  // vai automaticamente al login
+  setTimeout(()=> showTab('login'), 800);
+});
+
+// ---------- login ----------
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  logMsg.textContent = '';
+  const user = logUser.value.trim();
+  const pass = logPass.value;
+  const users = loadUsers();
+
+  if(!users[user]){ logMsg.textContent = 'Utente non trovato.'; logMsg.className='err'; return; }
+  const h = await hashHex(pass);
+  if(h !== users[user].hash){ logMsg.textContent = 'Password errata.'; logMsg.className='err'; return; }
+
+  // login ok: salvo sessione in sessionStorage
+  sessionStorage.setItem('demo_logged_user', user);
+  showArea(user);
+  loginForm.reset();
+});
+
+// ---------- show area riservata ----------
+function showArea(user){
+  loginForm.classList.add('hidden');
+  areaRiservata.classList.remove('hidden');
+  who.textContent = user;
+}
+
+// se già loggato (sessione)
+const cur = sessionStorage.getItem('demo_logged_user');
+if(cur) showArea(cur);
+
+// logout
+logoutBtn.addEventListener('click', () => {
+  sessionStorage.removeItem('demo_logged_user');
+  loginForm.classList.remove('hidden');
+  areaRiservata.classList.add('hidden');
+});
+
+// elimina account (solo demo)
+delAccount.addEventListener('click', () => {
+  const u = sessionStorage.getItem('demo_logged_user');
+  if(!u) return alert('Nessun utente loggato.');
+  if(!confirm('Eliminare definitivamente l\'account "'+u+'"?')) return;
+  const users = loadUsers();
+  delete users[u];
+  saveUsers(users);
+  sessionStorage.removeItem('demo_logged_user');
+  loginForm.classList.remove('hidden');
+  areaRiservata.classList.add('hidden');
+  alert('Account eliminato.');
+});
+
+// mostra/elenca utenti salvati (debug)
+showSavedUsers.addEventListener('change', () => {
+  if(showSavedUsers.checked){
+    usersPanel.classList.remove('hidden');
+    usersPanel.textContent = JSON.stringify(loadUsers(), null, 2);
+    usersPanel.setAttribute('aria-hidden','false');
+  } else {
+    usersPanel.classList.add('hidden');
+    usersPanel.textContent = '';
+    usersPanel.setAttribute('aria-hidden','true');
+  }
+});
+</script>
+</body>
+</html>

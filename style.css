@@ -1,0 +1,379 @@
+/* Resetta le proprietà di default */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Stile di base per il body */
+body {
+  background-image: url('esterno.png'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+}
+
+/* Header */
+header {
+    background-color: #333;
+    padding: 20px;
+    color: white;
+    position: relative;
+}
+
+/* Stile del menu di navigazione */
+header nav ul {
+    display: flex;
+    justify-content: center;
+    list-style-type: none;
+}
+
+header nav ul li {
+    margin: 0 15px;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+header nav ul li a:hover,
+header nav ul li a.active {
+    color: #e67e22;
+}
+
+/* Stile per il selettore della lingua */
+.language-selector {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.language-selector a {
+    text-decoration: none;
+    color: white;
+    padding: 5px 10px;
+    border: 1px solid #333;
+    border-radius: 5px;
+}
+
+.language-selector a:hover {
+    background-color: #333;
+    color: yellow;
+}
+
+/* Sezione Hero */
+#hero {
+    background: url('restaurant-image.jpg') no-repeat center center/cover;
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+#hero h1 {
+    font-size: 3em;
+}
+
+#hero p {
+    font-size: 1.5em;
+}
+
+/* Pagine principali e sezioni */
+section {
+    padding: 40px 20px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+#menu {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.card-img-top {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  max-height: 500px;
+  background-color: #000; 
+  padding: 10px;
+}
+
+.card {
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: scale(1.03);
+}
+
+section .shadow {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-img {
+  max-height: 500px;
+  object-fit: cover;
+}
+
+.carousel-caption h5 {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.carousel-caption p {
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+
+.carousel-item img {
+  max-height: 500px;
+  object-fit: cover;
+}
+
+#valori .bi {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+}
+
+.btn-custom {
+  background-color: #5c3d2e;
+  color: white;
+  border: none;
+}
+.btn-custom:hover {
+  background-color: #3e261b;
+}
+
+
+/* Stile per i link principali nelle pagine */
+a {
+    text-decoration: none;
+    color: #e67e22;
+}
+
+a:hover {
+    color: #333;
+}
+
+/* Sezione di contatti e galleria */
+ul {
+    list-style-type: none;
+}
+
+ul li {
+    margin: 10px 0;
+}
+
+.gallery-images img {
+    width: 30%;
+    margin: 10px;
+    border-radius: 8px;
+}
+
+#gallery {
+    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+#blog article {
+    margin-bottom: 20px;
+}
+
+#contact ul {
+    padding-left: 20px;
+}
+
+#contact li {
+    margin: 10px 0;
+}
+
+/* Sezione Buoni Regalo */
+#gift-cards {
+    text-align: center;
+    background-color: #fff;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    border-radius: 8px;
+    margin-top: 30px;
+}
+
+#gift-cards label {
+    font-size: 1.2em;
+    margin-right: 10px;
+}
+
+#gift-cards select {
+    padding: 10px;
+    font-size: 1em;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-right: 20px;
+}
+
+#gift-cards button {
+    background-color: #e67e22;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+#gift-cards button:hover {
+    background-color: #d35400;
+}
+
+/* Sezione calendario eventi */
+#events-calendar ul {
+    list-style-type: none;
+    padding-left: 20px;
+}
+
+#events-calendar li {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+/* Footer */
+footer {
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+/* Classi per l'active link nel menu */
+.nav-link.active {
+    color: #e67e22;
+}
+
+/* Stile delle immagini degli chef */
+#chef-staff .chef img {
+    width: 150px;
+    border-radius: 50%;
+    margin-right: 20px;
+}
+
+/* Form di prenotazione */
+form input, form select, form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+}
+
+form button {
+    background-color: #e67e22;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #d35400;
+}
+
+/* Modal e altre finestre pop-up */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+}
+
+.close {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 25px;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.descrizione-box {
+  background: none;
+  min-height: 60vh;
+}
+
+.box-contenuto {
+  background-color: rgba(0, 0, 0, 0.6); /* sfondo semi-trasparente */
+  border-radius: 15px;
+  max-width: 800px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 768px) {
+  .box-contenuto {
+    margin: 0 1rem;
+  }
+}
+
+
+/* Responsività */
+@media only screen and (max-width: 768px) {
+    #hero h1 {
+        font-size: 2em;
+    }
+
+    #hero p {
+        font-size: 1.2em;
+    }
+
+    .gallery-images img {
+        width: 48%;
+        margin: 10px 0;
+    }
+
+    header nav ul {
+        flex-direction: column;
+    }
+
+    header nav ul li {
+        margin: 10px 0;
+    }
+}

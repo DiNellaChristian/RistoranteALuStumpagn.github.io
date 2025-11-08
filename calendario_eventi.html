@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario Eventi</title>
+  <link rel="icon" href="icona.png" type="image/png" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">A lu' Stumpagn</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="menu.html">Menù</a></li>
+            <li class="nav-item"><a class="nav-link" href="prenotazioni.html">Prenotazioni</a></li>
+            <li class="nav-item"><a class="nav-link" href="chi_siamo.html">Chi Siamo</a></li>
+            <li class="nav-item"><a class="nav-link" href="eventi.html">Eventi</a></li>
+            <li class="nav-item"><a class="nav-link" href="territorio.html">Territorio</a></li>
+            <li class="nav-item"><a class="nav-link" href="galleria.html">Galleria</a></li>
+            <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+            <li class="nav-item"><a class="nav-link" href="buoni_regalo.html">Buoni Regalo</a></li>
+            <li class="nav-item"><a class="nav-link" href="chef_e_staff.html">Chef & Staff</a></li>
+            <li class="nav-item"><a class="nav-link active" href="calendario_eventi.html">Calendario Eventi</a></li>
+            <li class="nav-item"><a class="nav-link" href="contatti.html">Contatti</a></li>
+          </ul>
+          <a href="login.html" class="btn btn-outline-light">Accedi</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Eventi -->
+  <main class="container my-5">
+    <div class="bg-light p-4 rounded shadow mb-5">
+      <h2 class="mb-4">📅 Prossimi Eventi</h2>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item"><strong>20 Maggio:</strong> Cena Degustazione Vini</li>
+        <li class="list-group-item"><strong>25 Giugno:</strong> Musica dal Vivo</li>
+        <li class="list-group-item"><strong>5 Luglio:</strong> Festa del Raccolto</li>
+        <li class="list-group-item"><strong>15 Agosto:</strong> Ferragosto in Giardino</li>
+        <li class="list-group-item"><strong>10 Settembre:</strong> Serata Lucana Tradizionale</li>
+        <li class="list-group-item"><strong>30 Settembre:</strong> DJ Set sotto le Stelle</li>
+        <li class="list-group-item"><strong>18 Ottobre:</strong> Sapori d’Autunno</li>
+
+      </ul>
+    </div>
+
+    <!-- Descrizioni dettagliate in box -->
+<section class="bg-light p-4 rounded shadow mb-5">
+  <h3 class="mb-4">🎉 Dettagli degli Eventi</h3>
+
+  <div class="mb-4">
+    <h5>Cena Degustazione Vini</h5>
+    <p>Un viaggio sensoriale tra i migliori vini lucani e piatti gourmet abbinati. Sommelier e chef guideranno la serata con racconti e sapori indimenticabili.</p>
+  </div>
+
+  <div class="mb-4">
+    <h5>Musica dal Vivo</h5>
+    <p>Una serata sotto le stelle con artisti locali e nazionali. Jazz, folk e sonorità mediterranee accompagneranno il tuo aperitivo e la cena.</p>
+  </div>
+
+  <div class="mb-4">
+    <h5>Festa del Raccolto</h5>
+    <p>Celebriamo la terra e i suoi frutti con un menù contadino, musica popolare e laboratori per grandi e piccini. Un evento che unisce tradizione e convivialità.</p>
+  </div>
+
+  <div class="mb-4">
+    <h5>Ferragosto in Giardino</h5>
+    <p>Grigliate, cocktail freschi e relax nel nostro giardino estivo. Un’occasione per festeggiare in compagnia immersi nel verde.</p>
+  </div>
+
+  <div class="mb-4">
+    <h5>Serata Lucana Tradizionale</h5>
+    <p>Piatti tipici, balli folkloristici e racconti della nostra terra. Un omaggio alle radici e alla cultura lucana.</p>
+  </div>
+
+  <div class="mb-4">
+    <h5>DJ Set sotto le Stelle</h5>
+    <p>Una serata esplosiva con DJ locali e ospiti speciali. Musica elettronica, luci scenografiche e cocktail d’autore nel nostro giardino estivo. Un evento pensato per chi ama ballare e vivere la notte con stile.</p>
+  </div>
+
+  <div class="mb-4">
+    <h5>Sapori d’Autunno</h5>
+    <p>Celebriamo l’arrivo dell’autunno con un menù dedicato ai prodotti stagionali: funghi, castagne, zucca e vino novello. Degustazioni, showcooking e atmosfere calde per un’esperienza gastronomica autentica.</p>
+  </div>
+</section>
+
+    <!-- Carousel immagini con descrizioni -->
+<section class="mb-5">
+  <div class="bg-light p-4 rounded shadow">
+    <h3 class="mb-4">📸 Immagini degli Eventi</h3>
+    <div id="carouselEventi" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active position-relative">
+          <img src="vini.jpg" class="d-block w-100" alt="Cena Degustazione Vini">
+          <div class="carousel-caption bg-dark bg-opacity-75 p-3 rounded">
+            <h5>Cena Degustazione Vini</h5>
+            <p>Un viaggio tra i sapori del territorio con abbinamenti enogastronomici d’eccellenza.</p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item position-relative">
+          <img src="musica.jpg" class="d-block w-100" alt="Musica dal Vivo">
+          <div class="carousel-caption bg-dark bg-opacity-75 p-3 rounded">
+            <h5>Musica dal Vivo</h5>
+            <p>Note e sapori si incontrano in una serata magica sotto le stelle.</p>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item position-relative">
+          <img src="raccolto.jpg" class="d-block w-100" alt="Festa del Raccolto">
+          <div class="carousel-caption bg-dark bg-opacity-75 p-3 rounded">
+            <h5>Festa del Raccolto</h5>
+            <p>Tradizione contadina, piatti rustici e allegria per tutta la famiglia.</p>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="carousel-item position-relative">
+          <img src="ferragosto.jpg" class="d-block w-100" alt="Ferragosto in Giardino">
+          <div class="carousel-caption bg-dark bg-opacity-75 p-3 rounded">
+            <h5>Ferragosto in Giardino</h5>
+            <p>Relax, grigliate e cocktail freschi nel verde del nostro giardino estivo.</p>
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="carousel-item position-relative">
+          <img src="lucania.jpg" class="d-block w-100" alt="Serata Lucana Tradizionale">
+          <div class="carousel-caption bg-dark bg-opacity-75 p-3 rounded">
+            <h5>Serata Lucana Tradizionale</h5>
+            <p>Piatti tipici, musica folkloristica e racconti della nostra terra.</p>
+          </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="carousel-item position-relative">
+          <img src="djset.jpg" class="d-block w-100" alt="DJ Set sotto le Stelle">
+          <div class="carousel-caption bg-dark bg-opacity-75 p-3 rounded">
+            <h5>DJ Set sotto le Stelle</h5>
+            <p>Musica elettronica, luci e cocktail per una notte indimenticabile.</p>
+          </div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="carousel-item position-relative">
+          <img src="autunno.jpg" class="d-block w-100" alt="Sapori d’Autunno">
+          <div class="carousel-caption bg-dark bg-opacity-75 p-3 rounded">
+            <h5>Sapori d’Autunno</h5>
+            <p>Funghi, castagne e vino novello per accogliere la stagione con gusto.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselEventi" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselEventi" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light text-center py-3 mt-auto">
+    <p>&copy; 2025 Ristorante A lu' Stumpagn | All Rights Reserved</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
